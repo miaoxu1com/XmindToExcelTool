@@ -1,0 +1,7 @@
+d:\DemoWorkSpace\xmind-to-excel-tool\XmindToExcelTool\obj\Debug\net8.0\XmindToExcelTool.csproj.AssemblyReference.cache
+d:\DemoWorkSpace\xmind-to-excel-tool\XmindToExcelTool\obj\Debug\net8.0\Avalonia\Resources.Inputs.cache
+d:\DemoWorkSpace\xmind-to-excel-tool\XmindToExcelTool\obj\Debug\net8.0\Avalonia\resources
+d:\DemoWorkSpace\xmind-to-excel-tool\XmindToExcelTool\obj\Debug\net8.0\XmindToExcelTool.GeneratedMSBuildEditorConfig.editorconfig
+d:\DemoWorkSpace\xmind-to-excel-tool\XmindToExcelTool\obj\Debug\net8.0\XmindToExcelTool.AssemblyInfoInputs.cache
+d:\DemoWorkSpace\xmind-to-excel-tool\XmindToExcelTool\obj\Debug\net8.0\XmindToExcelTool.AssemblyInfo.cs
+d:\DemoWorkSpace\xmind-to-excel-tool\XmindToExcelTool\obj\Debug\net8.0\XmindToExcelTool.csproj.CoreCompileInputs.cache

@@ -1,0 +1,89 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:XmindToExcelTool.ViewModels"
+        x:Class="XmindToExcelTool.Views.MainWindow"
+        Title="XMind测试方案转Excel测试案例工具"
+        Width="800"
+        Height="600"
+        WindowStartupLocation="CenterScreen">
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+    
+    <Design.DataContext>
+        <vm:MainViewModel/>
+    </Design.DataContext>
+    
+    <DockPanel>
+        <!-- 顶部标题区域 -->
+        <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="10" VerticalAlignment="Center">
+            <Image Source="avares://XmindToExcelTool/Assets/Icon.png" Width="48" Height="48" Margin="0,0,10,0"/>
+            <TextBlock Text="XMind测试方案转Excel测试案例工具" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+        </StackPanel>
+        
+        <!-- 主内容区域 -->
+        <ScrollViewer DockPanel.Dock="Top" Margin="10">
+            <StackPanel Spacing="15">
+                <!-- 配置文件信息 -->
+                <GroupBox Header="配置文件" Margin="0,5,0,0">
+                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="5">
+                        <TextBlock Text="配置文件路径:" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding ConfigFilePath}" Width="400" IsReadOnly="True"/>
+                        <Button Content="重新加载配置" Command="{Binding LoadConfigCommand}" MinWidth="120"/>
+                    </StackPanel>
+                </GroupBox>
+                
+                <!-- 动态字段区域 -->
+                <GroupBox Header="测试案例信息" Margin="0,5,0,0">
+                    <ItemsControl ItemsSource="{Binding Fields}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="10" Margin="5">
+                                    <TextBlock Text="{Binding Title}" Width="100" VerticalAlignment="Center"/>
+                                    <TextBox Text="{Binding Value}" Width="200"/>
+                                    <TextBlock Text="*" Foreground="Red" Visibility="{Binding IsRequired, Converter={x:Static Converters:BooleanToVisibilityConverter.Default}}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </GroupBox>
+                
+                <!-- XMind文件选择区域 -->
+                <GroupBox Header="XMind文件" Margin="0,5,0,0">
+                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="5">
+                        <TextBlock Text="选择XMind文件:" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding SelectedXmindFile}" Width="400" IsReadOnly="True"/>
+                        <Button Content="浏览..." Command="{Binding SelectXmindFileCommand}" MinWidth="120"/>
+                    </StackPanel>
+                </GroupBox>
+                
+                <!-- 生成按钮区域 -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+                    <Button Content="生成测试案例" 
+                            Command="{Binding GenerateExcelCommand}" 
+                            FontSize="16" 
+                            FontWeight="Bold"
+                            MinWidth="200"
+                            Height="40"
+                            Background="#2E7D32"
+                            Foreground="White">
+                        <Button.Icon>
+                            <PathIcon Data="M19,13H5v-2h14v2z" Width="16" Height="16"/>
+                        </Button.Icon>
+                    </Button>
+                </StackPanel>
+                
+                <!-- 状态区域 -->
+                <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="5">
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{Binding IsLoading, Converter={x:Static Converters:LoadingToForegroundConverter.Default}}"/>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        
+        <!-- 底部状态栏 -->
+        <StatusBar DockPanel.Dock="Bottom" Height="25" Background="#2A2A2A" Foreground="White">
+            <TextBlock Text="XMind测试方案转Excel测试案例工具 v1.0.0" VerticalAlignment="Center" Margin="5,0,0,0"/>
+            <ProgressBar IsIndeterminate="{Binding IsLoading}" Width="100" Margin="0,5,5,5" VerticalAlignment="Center"/>
+        </StatusBar>
+    </DockPanel>
+</Window>
